@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ▲ BetEdge AI
 
-## Getting Started
+**Every book. Every line. One edge.** — AI-powered sports-betting analytics: line shopping across every major sportsbook (plus Kalshi and PrizePicks), +EV screening against the devigged sharp line, arbitrage detection, and pick'em soft-line scanning. Claude explains every edge in plain English, grounded strictly in the computed numbers.
 
-First, run the development server:
+> **BetEdge is not a sportsbook.** It never accepts, places, or brokers wagers — it is an analytics and education tool. 21+ · Gambling problem? Call 1-800-GAMBLER.
+
+## The five tools
+
+| Tool | What it does |
+|---|---|
+| **Best Bets** | Every price graded vs the devigged Pinnacle fair line (worst-case devig — the most conservative method). EV%, fair win prob, ¼-Kelly stake, AI explanation. |
+| **Line Shop** | Odds matrix across ~9 books incl. fee-adjusted Kalshi. Best price highlighted. |
+| **Arb Radar** | 2-way arbitrage with exact stake splits and locked profit. |
+| **Pick'em X-Ray** | PrizePicks lines vs book consensus; flags legs clearing the 54.3% 5-Flex breakeven. |
+| **Bankroll** | Kelly calculator with quarter-Kelly defaults. |
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # works with ZERO keys — bundled demo snapshot
+npx tsx scripts/verify-math.ts   # quant engine sanity checks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add keys in `.env.local` (see `.env.example`) to go live:
+- `ODDS_API_KEY` — The Odds API free tier (500 credits/mo; the route uses the 10-named-books trick = 3 credits/snapshot with a 5-min cache)
+- `ANTHROPIC_API_KEY` — live Claude analysis
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [PLAN.md](PLAN.md) — product plan, architecture, human gates, roadmap
+- [RESEARCH.md](RESEARCH.md) — the full 8-topic deep-research corpus (BettingPros/PrizePicks/Kalshi teardowns, +EV tool landscape, odds APIs, betting math, legal/compliance, AI differentiation)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16 · Tailwind 4 · The Odds API · Claude.
