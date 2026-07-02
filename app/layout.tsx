@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "BetEdge AI — Every book. Every line. One edge.",
   description:
     "AI-powered sports betting analytics: line shopping across every major sportsbook, +EV bets vs the devigged sharp line, arbitrage alerts, and PrizePicks soft-line detection. Analytics only — we never take a wager.",
-  metadataBase: new URL("https://betedge-ai.vercel.app"),
+  metadataBase: new URL("https://betedge-omega.vercel.app"),
   openGraph: {
     title: "BetEdge AI — Every book. Every line. One edge.",
     description:
